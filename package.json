@@ -1,0 +1,14 @@
+{
+  "name": "bank-queue-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistem antrian bank berbasis web (kiosk, display, teller) dengan Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Display Antrian - Bank Nusantara</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    body.display {
+      background: #071626;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 2vh 2.4vw;
+      gap: 2vh;
+      background:
+        radial-gradient(1400px 700px at 50% -20%, #14406e 0%, transparent 60%),
+        #071626;
+    }
+
+    .d-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    body.display .brand-name {
+      color: #fff;
+      font-size: clamp(16px, 1.6vw, 24px);
+    }
+
+    body.display .brand-sub {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: clamp(11px, 0.9vw, 14px);
+    }
+
+    body.display .brand-mark {
+      background: linear-gradient(135deg, #35a0ff, #1565c0);
+      width: clamp(42px, 4vw, 60px);
+      height: clamp(42px, 4vw, 60px);
+      font-size: clamp(14px, 1.4vw, 20px);
+    }
+
+    .d-status {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .d-clock {
+      text-align: right;
+    }
+
+    #clockTime {
+      font-size: clamp(26px, 3vw, 46px);
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #clockDate {
+      font-size: clamp(12px, 1vw, 16px);
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 4px;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sound-btn.on {
+      background: rgba(27, 158, 90, 0.3);
+      border-color: #2bd47d;
+    }
+
+    .d-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2vw;
+      min-height: 0;
+    }
+
+    .d-now {
+      background: linear-gradient(160deg, rgba(25, 118, 210, 0.32), rgba(13, 71, 161, 0.22));
+      border: 1px solid rgba(120, 180, 255, 0.25);
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2vh 2vw;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .d-now.flash {
+      box-shadow: 0 0 0 3px #4da3ff, 0 0 80px rgba(77, 163, 255, 0.45);
+    }
+
+    .d-label {
+      letter-spacing: 0.3em;
+      font-size: clamp(13px, 1.2vw, 20px);
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 700;
+    }
+
+    .d-number {
+      font-size: clamp(90px, 15vw, 250px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      margin: 1vh 0;
+      background: linear-gradient(180deg, #ffffff, #a9d4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .d-now.flash .d-number {
+      animation: callFlash 1.3s ease;
+    }
+
+    @keyframes callFlash {
+      0% { transform: scale(1); }
+      20% { transform: scale(1.08); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .d-to {
+      letter-spacing: 0.28em;
+      font-size: clamp(13px, 1.25vw, 22px);
+      color: #ffd166;
+      font-weight: 800;
+    }
+
+    .d-counter {
+      font-size: clamp(40px, 5.6vw, 96px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 0 40px rgba(80, 170, 255, 0.5);
+    }
+
+    .d-service {
+      margin-top: 1.4vh;
+      font-size: clamp(14px, 1.3vw, 22px);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .d-side {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .d-side-title {
+      letter-spacing: 0.22em;
+      font-size: clamp(12px, 1vw, 16px);
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 700;
+      margin-bottom: 1.4vh;
+    }
+
+    .d-history {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2vh;
+      overflow: hidden;
+    }
+
+    .d-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.2vh 1.4vw;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(16px);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    .d-hist-num {
+      font-size: clamp(24px, 2.6vw, 48px);
+      font-weight: 900;
+      color: #cfe6ff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .d-hist-to {
+      font-size: clamp(13px, 1.05vw, 19px);
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+
+    .d-hist-to b {
+      color: #ffd166;
+    }
+
+    .d-empty {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 15px;
+      text-align: center;
+      margin-top: 4vh;
+    }
+
+    .d-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .d-summary {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    body.display .stat-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: clamp(12px, 0.95vw, 16px);
+      padding: 8px 14px;
+    }
+
+    body.display .stat-chip b {
+      color: #fff;
+    }
+
+    body.display .stat-chip.active {
+      border-color: rgba(255, 209, 102, 0.5);
+      color: #ffd166;
+    }
+
+    body.display .stat-chip.active b {
+      color: #ffd166;
+    }
+
+    .d-running {
+      font-size: clamp(12px, 0.95vw, 16px);
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .audio-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 26, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .audio-gate-card {
+      background: #10263f;
+      border: 1px solid rgba(120, 180, 255, 0.3);
+      border-radius: 22px;
+      padding: 30px;
+      max-width: 430px;
+      text-align: center;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .ag-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .ag-desc {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .ag-later {
+      display: block;
+      margin: 14px auto 0;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 13px;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .d-main {
+        grid-template-columns: 1fr;
+      }
+      .d-history {
+        max-height: 26vh;
+      }
+      .d-hist-item:nth-child(n + 4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="display">
+  <div id="screen">
+    <header class="d-header">
+      <div class="brand">
+        <div class="brand-mark">BN</div>
+        <div>
+          <div class="brand-name">BANK NUSANTARA</div>
+          <div class="brand-sub">Display Antrian</div>
+        </div>
+      </div>
+      <div class="d-status">
+        <button id="soundBtn" class="sound-btn" type="button">Suara: OFF</button>
+        <div class="d-clock">
+          <div id="clockTime">--:--:--</div>
+          <div id="clockDate">-</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="d-main">
+      <section class="d-now" id="nowCard">
+        <div class="d-label">NOMOR ANTRIAN</div>
+        <div class="d-number" id="nowNumber">&mdash;</div>
+        <div class="d-to">SILAKAN MENUJU</div>
+        <div class="d-counter" id="nowCounter">&mdash;</div>
+        <div class="d-service" id="nowService">Menunggu panggilan</div>
+      </section>
+
+      <aside class="d-side">
+        <div class="d-side-title">PANGGILAN SEBELUMNYA</div>
+        <div id="history" class="d-history"></div>
+      </aside>
+    </main>
+
+    <footer class="d-footer">
+      <div id="summary" class="d-summary"></div>
+      <div class="d-running">TERIMA KASIH ATAS KUNJUNGAN ANDA</div>
+    </footer>
+  </div>
+
+  <div id="audioGate" class="audio-gate">
+    <div class="audio-gate-card">
+      <div class="ag-title">Aktifkan Suara Display</div>
+      <div class="ag-desc">Klik tombol di bawah agar panggilan suara dapat diputar di perangkat ini. Browser membutuhkan satu klik sebelum mengizinkan audio.</div>
+      <button id="enableAudio" class="btn btn-primary" type="button">Aktifkan Suara</button>
+      <button id="audioLater" class="ag-later" type="button">Lanjutkan tanpa suara</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const nowCard = document.getElementById('nowCard');
+    const nowNumber = document.getElementById('nowNumber');
+    const nowCounter = document.getElementById('nowCounter');
+    const nowService = document.getElementById('nowService');
+    const historyEl = document.getElementById('history');
+    const summaryEl = document.getElementById('summary');
+    const audioGate = document.getElementById('audioGate');
+    const soundBtn = document.getElementById('soundBtn');
+
+    let audioEnabled = false;
+    let audioCtx = null;
+    let flashTimer = null;
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function getCtx() {
+      if (!audioCtx) {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (Ctor) audioCtx = new Ctor();
+      }
+      return audioCtx;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clockTime').textContent = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+      }).replace(/\./g, ':');
+      document.getElementById('clockDate').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function setAudio(on) {
+      audioEnabled = on;
+      if (on) {
+        try {
+          const ctx = getCtx();
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+        } catch (err) { /* abaikan */ }
+        try { speechSynthesis.getVoices(); } catch (err) { /* abaikan */ }
+        audioGate.classList.add('hidden');
+        soundBtn.classList.add('on');
+        soundBtn.textContent = 'Suara: ON';
+        localStorage.setItem('displaySound', '1');
+      } else {
+        try { speechSynthesis.cancel(); } catch (err) { /* abaikan */ }
+        soundBtn.classList.remove('on');
+        soundBtn.textContent = 'Suara: OFF';
+        localStorage.setItem('displaySound', '0');
+      }
+    }
+
+    document.getElementById('enableAudio').addEventListener('click', () => setAudio(true));
+    document.getElementById('audioLater').addEventListener('click', () => {
+      setAudio(false);
+      audioGate.classList.add('hidden');
+    });
+    soundBtn.addEventListener('click', () => setAudio(!audioEnabled));
+
+    if (localStorage.getItem('displaySound') === '0') {
+      audioGate.classList.add('hidden');
+      setAudio(false);
+    }
+
+    const DIGITS = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+    const COUNTER_WORDS = { 1: 'satu', 2: 'dua', 3: 'tiga', 4: 'empat', 5: 'lima', 6: 'enam', 7: 'tujuh', 8: 'delapan', 9: 'sembilan', 10: 'sepuluh' };
+
+    function spellTicket(number) {
+      const parts = String(number).split('-');
+      const letter = parts[0] || '';
+      const digits = (parts[1] || '').split('').map((d) => DIGITS[Number(d)] || d).join(' ');
+      return `${letter}, ${digits}`.trim();
+    }
+
+    function counterSpeech(name) {
+      return String(name).replace(/\d+/g, (m) => COUNTER_WORDS[Number(m)] || m);
+    }
+
+    function buildSpeech(p) {
+      const prefix = p.kind === 'recall' ? 'Panggilan ulang. ' : '';
+      return `${prefix}Nomor antrian, ${spellTicket(p.ticket.number)}, silakan menuju, ${counterSpeech(p.counterName)}.`;
+    }
+
+    function playChime() {
+      return new Promise((resolve) => {
+        try {
+          const ctx = getCtx();
+          if (!ctx) return resolve();
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const tones = [[880, 0], [1174.66, 0.18]];
+          for (const [freq, offset] of tones) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.0001, now + offset);
+            gain.gain.linearRampToValueAtTime(0.25, now + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.5);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.55);
+          }
+          setTimeout(resolve, 650);
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        speechSynthesis.cancel();
+        setTimeout(() => {
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'id-ID';
+            utter.rate = 0.92;
+            utter.pitch = 1;
+            const voices = speechSynthesis.getVoices();
+            const idVoice = voices.find((v) => /^id([-_]|$)/i.test(v.lang)) || voices.find((v) => /indones/i.test(v.name));
+            if (idVoice) utter.voice = idVoice;
+            speechSynthesis.speak(utter);
+          } catch (err) { /* abaikan */ }
+        }, 80);
+      } catch (err) { /* abaikan */ }
+    }
+
+    function flash() {
+      nowCard.classList.remove('flash');
+      void nowCard.offsetWidth;
+      nowCard.classList.add('flash');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => nowCard.classList.remove('flash'), 1700);
+    }
+
+    function render(state) {
+      const calls = state.calls || [];
+      const latest = calls[0] || null;
+      nowNumber.textContent = latest ? latest.number : '\u2014';
+      nowCounter.textContent = latest ? 'Teller ' + latest.counter : '\u2014';
+      nowService.textContent = latest ? latest.serviceName : 'Menunggu panggilan';
+
+      const history = calls.slice(1, 7);
+      historyEl.innerHTML = history.length
+        ? history.map((t) => `
+            <div class="d-hist-item">
+              <div class="d-hist-num">${esc(t.number)}</div>
+              <div class="d-hist-to">ke <b>Teller ${esc(t.counter)}</b></div>
+            </div>
+          `).join('')
+        : '<div class="d-empty">Belum ada panggilan sebelumnya</div>';
+
+      const parts = [];
+      for (const s of state.services) {
+        const count = (state.waiting[s.code] || []).length;
+        parts.push(`<span class="stat-chip">${esc(s.code)} &middot; ${esc(s.name)}: <b>${count}</b> menunggu</span>`);
+      }
+      for (const key of Object.keys(state.counters)) {
+        const cur = state.counters[key].current;
+        parts.push(
+          `<span class="stat-chip${cur ? ' active' : ''}">Teller ${esc(key)}: <b>${cur ? esc(cur.number) : '-'}</b></span>`
+        );
+      }
+      summaryEl.innerHTML = parts.join('');
+    }
+
+    socket.on('state', render);
+    socket.on('announce', (p) => {
+      flash();
+      if (!audioEnabled) return;
+      playChime().then(() => speak(buildSpeech(p)));
+    });
+  </script>
+</body>
+</html>

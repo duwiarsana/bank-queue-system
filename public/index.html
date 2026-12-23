@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Sistem Antrian Bank</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    body.home {
+      background:
+        radial-gradient(1100px 520px at 85% -10%, #d9e9fb 0%, transparent 55%),
+        var(--bg);
+    }
+
+    .h-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .h-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .h-hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .h-hero p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 660px;
+    }
+
+    .h-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .h-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 26px;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(219, 228, 238, 0.9);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .h-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(11, 42, 74, 0.18);
+    }
+
+    .h-card .tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .h-card.kiosk .tag {
+      background: #e3f0ff;
+      color: #0d47a1;
+    }
+
+    .h-card.display .tag {
+      background: #e6f7ee;
+      color: #128048;
+    }
+
+    .h-card.teller .tag {
+      background: #fff3dd;
+      color: #a35a00;
+    }
+
+    .h-card h2 {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .h-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .h-card .go {
+      margin-top: auto;
+      font-weight: 800;
+      color: var(--blue-2);
+      font-size: 14px;
+    }
+
+    .h-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .h-panel h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .addr-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .addr-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f5f9fd;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .addr-row code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 700;
+      color: var(--blue-2);
+    }
+
+    .addr-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .addr-links a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .addr-links a:hover {
+      text-decoration: underline;
+    }
+
+    .h-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .h-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .h-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body class="home">
+  <div class="h-wrap">
+    <div class="h-top">
+      <div class="brand">
+        <div class="brand-mark">BN</div>
+        <div>
+          <div class="brand-name">BANK NUSANTARA</div>
+          <div class="brand-sub">Sistem Antrian Berbasis Web</div>
+        </div>
+      </div>
+      <span id="conn" class="pill pill-live"><span class="dot"></span><span id="connText">Online</span></span>
+    </div>
+
+    <div class="h-hero">
+      <h1>Sistem Antrian Bank</h1>
+      <p>Buka halaman sesuai perangkat: Kiosk untuk mengambil nomor, Display untuk layar TV ruang tunggu, dan Teller untuk memanggil antrian.</p>
+    </div>
+
+    <div class="h-cards">
+      <a class="h-card kiosk" href="/kiosk.html">
+        <span class="tag">PERANGKAT 1</span>
+        <h2>Kiosk</h2>
+        <p>Layar sentuh untuk nasabah memilih layanan dan mengambil karcis nomor antrian. Mendukung cetak karcis thermal.</p>
+        <span class="go">Buka Kiosk &rarr;</span>
+      </a>
+      <a class="h-card display" href="/display.html">
+        <span class="tag">PERANGKAT 2</span>
+        <h2>Display</h2>
+        <p>Layar TV ruang tunggu. Menampilkan nomor yang dipanggil, riwayat panggilan, dan panggilan suara otomatis.</p>
+        <span class="go">Buka Display &rarr;</span>
+      </a>
+      <a class="h-card teller" href="/teller.html">
+        <span class="tag">PERANGKAT 3</span>
+        <h2>Teller</h2>
+        <p>Panel petugas teller untuk memanggil nomor berikutnya, memanggil ulang, melewati, dan menandai selesai.</p>
+        <span class="go">Buka Teller &rarr;</span>
+      </a>
+    </div>
+
+    <section class="card h-panel">
+      <h2>Alamat Akses di Jaringan Lokal (WiFi/LAN)</h2>
+      <div id="addresses" class="addr-grid">
+        <div class="h-note">Memuat alamat...</div>
+      </div>
+      <div class="h-note">Gunakan alamat di atas pada perangkat lain yang terhubung ke jaringan yang sama (HP, tablet, atau PC lain).</div>
+    </section>
+
+    <section class="card h-panel">
+      <h2>Status Antrian Saat Ini</h2>
+      <div id="stats" class="h-stats"></div>
+      <div class="h-actions">
+        <button id="resetBtn" class="btn btn-danger" type="button">Reset Antrian Hari Ini</button>
+        <div class="h-note">Nomor antrian otomatis direset setiap ganti hari.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const statsEl = document.getElementById('stats');
+    const addressesEl = document.getElementById('addresses');
+    const connEl = document.getElementById('conn');
+    const connText = document.getElementById('connText');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function toast(message, type) {
+      toastEl.textContent = message;
+      toastEl.className = 'show ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.className = ''; }, 2600);
+    }
+
+    socket.on('connect', () => {
+      connEl.className = 'pill pill-live';
+      connText.textContent = 'Online';
+    });
+    socket.on('disconnect', () => {
+      connEl.className = 'pill pill-off';
+      connText.textContent = 'Terputus';
+    });
+
+    function render(state) {
+      const parts = [];
+      for (const s of state.services) {
+        const count = (state.waiting[s.code] || []).length;
+        parts.push(`<span class="stat-chip">${esc(s.code)} &middot; ${esc(s.name)}: <b>${count}</b> menunggu</span>`);
+      }
+      for (const key of Object.keys(state.counters)) {
+        const cur = state.counters[key].current;
+        parts.push(`<span class="stat-chip">Teller ${esc(key)}: <b>${cur ? esc(cur.number) : '-'}</b></span>`);
+      }
+      statsEl.innerHTML = parts.join('');
+    }
+
+    socket.on('state', render);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!confirm('Reset semua nomor antrian hari ini? Semua antrian yang menunggu akan dihapus.')) return;
+      socket.emit('admin:reset', (res) => {
+        if (res && res.ok) toast('Antrian berhasil direset', 'ok');
+        else toast('Gagal mereset antrian', 'error');
+      });
+    });
+
+    fetch('/api/info')
+      .then((r) => r.json())
+      .then((info) => {
+        if (!info.addresses || !info.addresses.length) {
+          addressesEl.innerHTML = '<div class="h-note">Tidak ada alamat LAN yang terdeteksi. Gunakan http://localhost:' + esc(info.port) + '</div>';
+          return;
+        }
+        addressesEl.innerHTML = info.addresses.map((ip) => {
+          const base = `http://${ip}:${info.port}`;
+          return `
+            <div class="addr-row">
+              <code>${esc(base)}</code>
+              <div class="addr-links">
+                <a href="${esc(base)}/kiosk.html" target="_blank" rel="noopener">Kiosk</a>
+                <a href="${esc(base)}/display.html" target="_blank" rel="noopener">Display</a>
+                <a href="${esc(base)}/teller.html" target="_blank" rel="noopener">Teller</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      })
+      .catch(() => {
+        addressesEl.innerHTML = '<div class="h-note">Gagal memuat informasi jaringan.</div>';
+      });
+  </script>
+</body>
+</html>

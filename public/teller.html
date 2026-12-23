@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Panel Teller - Bank Nusantara</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .t-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 28px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .t-header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .t-counter-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--blue);
+    }
+
+    .t-switch {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .t-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .t-top {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+    }
+
+    .t-card {
+      padding: 24px;
+    }
+
+    .t-card-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .t-current {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(150deg, #0d47a1, #1565c0);
+      color: #fff;
+      border: 0;
+    }
+
+    .t-current .t-card-label {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .t-cur-number {
+      font-size: clamp(56px, 8vw, 92px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t-cur-service {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 8px;
+      min-height: 20px;
+    }
+
+    .t-cur-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .t-current .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .t-current .btn-ghost:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .t-current .btn-success {
+      background: #22b46a;
+    }
+
+    .t-call {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .t-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .t-filter-row label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .t-filter-row select {
+      flex: 1;
+    }
+
+    .btn-call {
+      width: 100%;
+      padding: 22px;
+      font-size: 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f5a623, #f08c00);
+      color: #2b1a00;
+      box-shadow: 0 12px 26px rgba(240, 140, 0, 0.3);
+    }
+
+    .btn-call:hover:not(:disabled) {
+      box-shadow: 0 14px 32px rgba(240, 140, 0, 0.42);
+    }
+
+    .t-hint {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .t-queues {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .q-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 190px;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-code {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--blue-2);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .q-name {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .q-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue-2);
+      background: var(--sky);
+      border-radius: 999px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    .q-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-chip {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f2f6fb;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .q-chip.next {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .q-empty {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 900px) {
+      .t-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="t-header">
+    <div class="brand">
+      <div class="brand-mark">BN</div>
+      <div>
+        <div class="brand-name">BANK NUSANTARA</div>
+        <div class="brand-sub">Panel Teller</div>
+      </div>
+    </div>
+    <div class="t-header-right">
+      <label class="t-switch">
+        <input type="checkbox" id="soundToggle" />
+        Suara di perangkat ini
+      </label>
+      <div class="t-counter-select">
+        <span>Counter</span>
+        <select id="counterSelect"></select>
+      </div>
+      <span id="conn" class="pill pill-live"><span class="dot"></span><span id="connText">Online</span></span>
+    </div>
+  </header>
+
+  <main class="t-main">
+    <div class="t-top">
+      <section class="t-card t-current">
+        <div class="t-card-label" id="currentLabel">Sedang dilayani &mdash; Teller 1</div>
+        <div class="t-cur-number" id="curNumber">&mdash;</div>
+        <div class="t-cur-service" id="curService">Belum ada nomor yang dipanggil</div>
+        <div class="t-cur-actions">
+          <button class="btn btn-ghost" id="recallBtn" type="button" disabled>Panggil Ulang</button>
+          <button class="btn btn-warn" id="skipBtn" type="button" disabled>Lewati</button>
+          <button class="btn btn-success" id="doneBtn" type="button" disabled>Selesai</button>
+        </div>
+      </section>
+
+      <section class="card t-card t-call">
+        <div class="t-card-label">Ambil nomor berikutnya</div>
+        <div class="t-filter-row">
+          <label for="serviceFilter">Layanan</label>
+          <select id="serviceFilter">
+            <option value="">Semua layanan</option>
+          </select>
+        </div>
+        <button class="btn btn-call" id="callBtn" type="button">Panggil Berikutnya</button>
+        <div class="t-hint">
+          Sistem mengambil nomor yang paling lama menunggu sesuai filter layanan.
+          Menekan Panggil Berikutnya akan menandai nomor yang sedang dilayani sebagai selesai.
+        </div>
+      </section>
+    </div>
+
+    <section class="t-queues" id="queues"></section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const COUNTERS = [1, 2, 3, 4];
+
+    let counter = Number(localStorage.getItem('tellerCounter') || 1);
+    if (!COUNTERS.includes(counter)) counter = 1;
+    let soundOn = localStorage.getItem('tellerSound') === '1';
+    let lastState = null;
+    let toastTimer = null;
+
+    const counterSelect = document.getElementById('counterSelect');
+    const serviceFilter = document.getElementById('serviceFilter');
+    const soundToggle = document.getElementById('soundToggle');
+    const currentLabel = document.getElementById('currentLabel');
+    const curNumber = document.getElementById('curNumber');
+    const curService = document.getElementById('curService');
+    const recallBtn = document.getElementById('recallBtn');
+    const skipBtn = document.getElementById('skipBtn');
+    const doneBtn = document.getElementById('doneBtn');
+    const callBtn = document.getElementById('callBtn');
+    const queuesEl = document.getElementById('queues');
+    const connEl = document.getElementById('conn');
+    const connText = document.getElementById('connText');
+    const toastEl = document.getElementById('toast');
+
+    COUNTERS.forEach((c) => {
+      const opt = document.createElement('option');
+      opt.value = String(c);
+      opt.textContent = `Teller ${c}`;
+      counterSelect.appendChild(opt);
+    });
+    counterSelect.value = String(counter);
+    soundToggle.checked = soundOn;
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+      }[c]));
+    }
+
+    function fmtTime(ts) {
+      return new Date(ts).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace('.', ':');
+    }
+
+    function toast(message, type) {
+      toastEl.textContent = message;
+      toastEl.className = 'show ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.className = '';
+      }, 2600);
+    }
+
+    function setConn(online) {
+      connEl.className = 'pill ' + (online ? 'pill-live' : 'pill-off');
+      connText.textContent = online ? 'Online' : 'Terputus';
+    }
+
+    socket.on('connect', () => setConn(true));
+    socket.on('disconnect', () => setConn(false));
+
+    counterSelect.addEventListener('change', () => {
+      counter = Number(counterSelect.value);
+      localStorage.setItem('tellerCounter', String(counter));
+      if (lastState) render(lastState);
+    });
+
+    soundToggle.addEventListener('change', () => {
+      soundOn = soundToggle.checked;
+      localStorage.setItem('tellerSound', soundOn ? '1' : '0');
+    });
+
+    function renderFilter(services) {
+      if (serviceFilter.dataset.ready === '1') return;
+      for (const s of services) {
+        const opt = document.createElement('option');
+        opt.value = s.code;
+        opt.textContent = `${s.code} - ${s.name}`;
+        serviceFilter.appendChild(opt);
+      }
+      serviceFilter.dataset.ready = '1';
+    }
+
+    function render(state) {
+      lastState = state;
+      renderFilter(state.services);
+
+      const cur = state.counters[counter] ? state.counters[counter].current : null;
+      currentLabel.textContent = `Sedang dilayani \u2014 Teller ${counter}`;
+      curNumber.textContent = cur ? cur.number : '\u2014';
+      curService.textContent = cur
+        ? `${cur.serviceName} \u00b7 dipanggil ${fmtTime(cur.calledAt)}`
+        : 'Belum ada nomor yang dipanggil';
+      recallBtn.disabled = !cur;
+      skipBtn.disabled = !cur;
+      doneBtn.disabled = !cur;
+
+      queuesEl.innerHTML = state.services.map((s) => {
+        const list = state.waiting[s.code] || [];
+        const chips = list.slice(0, 10).map((t, i) =>
+          `<span class="q-chip${i === 0 ? ' next' : ''}">${esc(t.number)}</span>`
+        ).join('');
+        const more = list.length > 10
+          ? `<span class="q-empty">+${list.length - 10} lagi</span>`
+          : '';
+        return `
+          <div class="card q-card">
+            <div class="q-head">
+              <div class="q-code">${esc(s.code)}</div>
+              <div class="q-name">${esc(s.name)}</div>
+              <div class="q-count">${list.length} menunggu</div>
+            </div>
+            <div class="q-list">
+              ${list.length ? chips + more : '<div class="q-empty">Tidak ada antrian</div>'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    callBtn.addEventListener('click', () => {
+      socket.emit('teller:call', { counter, service: serviceFilter.value || null }, (res) => {
+        if (!res || !res.ok) toast((res && res.error) || 'Gagal memanggil antrian', 'error');
+        else toast(`Memanggil ${res.ticket.number} ke Teller ${counter}`, 'ok');
+      });
+    });
+
+    recallBtn.addEventListener('click', () => {
+      socket.emit('teller:recall', { counter }, (res) => {
+        if (!res || !res.ok) toast((res && res.error) || 'Gagal memanggil ulang', 'error');
+        else toast(`Panggilan ulang ${res.ticket.number}`, 'ok');
+      });
+    });
+
+    doneBtn.addEventListener('click', () => {
+      socket.emit('teller:done', { counter }, (res) => {
+        if (!res || !res.ok) toast((res && res.error) || 'Gagal menyelesaikan antrian', 'error');
+        else toast(`${res.ticket.number} selesai dilayani`, 'ok');
+      });
+    });
+
+    skipBtn.addEventListener('click', () => {
+      const cur = lastState && lastState.counters[counter] ? lastState.counters[counter].current : null;
+      if (!cur) return;
+      socket.emit('teller:skip', { counter }, (res) => {
+        if (!res || !res.ok) toast((res && res.error) || 'Gagal melewati antrian', 'error');
+        else toast(`${res.ticket.number} dilewati`, 'ok');
+      });
+    });
+
+    socket.on('state', render);
+
+    const DIGITS = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan'];
+    const COUNTER_WORDS = { 1: 'satu', 2: 'dua', 3: 'tiga', 4: 'empat', 5: 'lima', 6: 'enam', 7: 'tujuh', 8: 'delapan', 9: 'sembilan', 10: 'sepuluh' };
+
+    function spellTicket(number) {
+      const parts = String(number).split('-');
+      const letter = parts[0] || '';
+      const digits = (parts[1] || '').split('').map((d) => DIGITS[Number(d)] || d).join(' ');
+      return `${letter}, ${digits}`.trim();
+    }
+
+    function counterSpeech(name) {
+      return String(name).replace(/\d+/g, (m) => COUNTER_WORDS[Number(m)] || m);
+    }
+
+    function buildSpeech(p) {
+      const prefix = p.kind === 'recall' ? 'Panggilan ulang. ' : '';
+      return `${prefix}Nomor antrian, ${spellTicket(p.ticket.number)}, silakan menuju, ${counterSpeech(p.counterName)}.`;
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        speechSynthesis.cancel();
+        setTimeout(() => {
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'id-ID';
+            utter.rate = 0.92;
+            const voices = speechSynthesis.getVoices();
+            const idVoice = voices.find((v) => /^id([-_]|$)/i.test(v.lang)) || voices.find((v) => /indones/i.test(v.name));
+            if (idVoice) utter.voice = idVoice;
+            speechSynthesis.speak(utter);
+          } catch (err) { /* abaikan */ }
+        }, 80);
+      } catch (err) { /* abaikan */ }
+    }
+
+    socket.on('announce', (p) => {
+      if (!soundOn) return;
+      speak(buildSpeech(p));
+    });
+  </script>
+</body>
+</html>
